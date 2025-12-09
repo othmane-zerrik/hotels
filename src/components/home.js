@@ -5,7 +5,6 @@ import Services from "./service";
 import Rooms from "./room";
 import Sliders from "./sliders";
 
-
 export default function Home() {
   return (
     <>
@@ -13,7 +12,8 @@ export default function Home() {
       <About />
       <Rooms />
       <Services />
-    <Sliders/>
+      <Sliders/>
+    
      
     </>
   );

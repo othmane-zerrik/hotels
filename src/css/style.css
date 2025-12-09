@@ -117,8 +117,12 @@
 .carousel-control-next-icon {
     width: 3rem;
     height: 3rem;
+    background-color: rgba(0, 0, 0, 0.7); 
+   
+  border-radius: 50%;                   
+  background-size: 50%, 50%;
 }
-
+/*adapter l’affichage selon l’écran.*/
 @media (max-width: 768px) {
     #header-carousel .carousel-item {
         position: relative;

@@ -8,9 +8,9 @@ export default function Services() {
         <div className="container">
           <div className="text-center wow fadeInUp" data-wow-delay="0.1s">
             <CommonHeading
-              heading="Our Services"
+              heading="nos Services"
               title="Services"
-              subtitle="Explore Our"
+              subtitle="Explore nos"
             />
           </div>
           <div className="row g-4">

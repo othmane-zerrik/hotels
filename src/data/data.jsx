@@ -4,7 +4,7 @@ export const navList = [
   {
     id: 1,
     path: "/",
-    text: "Home",
+    text: "Accueil",
   },
   {
     id: 2,
@@ -142,7 +142,7 @@ export const roomItems = [
       <small class="fa fa-star text-primary"></small>,
     ],
     description:
-      "Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam stet diam sed stet lorem.",
+      "Chambre confortable avec lit double, climatisation et services essentiels.",
     yellowbtn: "reserve",
    
   },
@@ -159,7 +159,7 @@ export const roomItems = [
       <small class="fa fa-star text-primary"></small>,
     ],
     description:
-      "Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam stet diam sed stet lorem.",
+      "Chambre confortable avec lit double, climatisation et services essentiels.",
     yellowbtn: "reserve",
    
   },
@@ -175,10 +175,28 @@ export const roomItems = [
       <small class="fa fa-star text-primary"></small>,
     ],
     description:
-      "Erat ipsum justo amet duo et elitr dolor, est duo duo eos lorem sed diam stet diam sed stet lorem.",
+      "Chambre confortable avec lit double, climatisation et services essentiels.",
     yellowbtn: "reserve",
    
   },
+   {
+    img: "../assets/img/room-1.jpg",
+    price: "110dh/nuit",
+    name: "Junior Suit",
+    star: [
+      <small class="fa fa-star text-primary"></small>,
+      <small class="fa fa-star text-primary"></small>,
+      <small class="fa fa-star text-primary"></small>,
+      <small class="fa fa-star text-primary"></small>,
+      <small class="fa fa-star text-primary"></small>,
+    ],
+    description:
+      "Chambre confortable avec lit double, climatisation et services essentiels.",
+    yellowbtn: "reserve",
+   
+  },
+  
+  
   
 ];
 

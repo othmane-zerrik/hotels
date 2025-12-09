@@ -33,7 +33,7 @@ const CreditCard = () => {
     idle: { opacity: 0.5 },
     active: { opacity: 1, scale: 1.2, transition: { repeat: Infinity, duration: 2 } }
   };
-
+  {/* le compte doit etre separe par des espace entre chaque 4 nbr et le reste completer par des etoile */}
   const formattedNumber = useMemo(() => {
     return cardDetails.number.replace(/(\d{4})(?=\d)/g, '$1 ').padEnd(19, '*');
   }, [cardDetails.number]);
@@ -50,6 +50,7 @@ const CreditCard = () => {
         padding: '20px'
       }}
     >
+      {/*motion div permet d utiliser animatuion css dans code reacr*/}
       {/* Carte */}
       <motion.div
         style={{
@@ -85,6 +86,7 @@ const CreditCard = () => {
             boxShadow: '0 10px 30px rgba(0,0,0,0.3)'
           }}
         >
+          {/*motion div permet d utiliser animatuion css dans code reacr*/}
           <motion.div
             style={{
               width: '40px',

@@ -1,0 +1,49 @@
+.carousel-3d-container {
+  width: 220px;
+  height: 220px;
+  perspective: 800px;
+  margin: auto;
+}
+
+.carousel-3d {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotate 12s linear infinite;
+}
+
+.item {
+  width: 120px;
+  height: 120px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -20px; 
+}
+
+.item img {
+  width: 160px;
+  height: 200px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Cylindre position*/
+.item:nth-child(1) {
+  transform: rotateY(0deg) translateZ(180px);
+}
+.item:nth-child(2) {
+  transform: rotateY(90deg) translateZ(180px);
+}
+.item:nth-child(3) {
+  transform: rotateY(180deg) translateZ(180px);
+}
+.item:nth-child(4) {
+  transform: rotateY(270deg) translateZ(180px);
+}
+
+@keyframes rotate {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}

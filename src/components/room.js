@@ -6,6 +6,10 @@ import { facility, roomItems } from "../data/data";
 import { Link } from "react-router-dom";
 
 export default function Rooms() {
+
+
+
+  
   const settings = {
     dots: true,
     infinite: true,
@@ -31,18 +35,17 @@ export default function Rooms() {
       <div className="container-xxl py-5">
         <div className="container">
           <CommonHeading
-            heading="Our Rooms"
-            title="Rooms"
-            subtitle="Explore Our"
+            heading="nos chambres"
+            title="chambres"
+            subtitle="Explore nos"
           />
 
-          {/* SLIDER */}
           <Slider {...settings}>
             {roomItems.map((item, key) => (
               <div key={key} className="p-2">
                 <div className="flip-card">
                   <div className="flip-card-inner">
-                    {/*face de  */}
+                 
                     <div className="flip-card-front">
                       <div className="room-item shadow rounded overflow-hidden">
                         <div className="position-relative">
@@ -59,8 +62,6 @@ export default function Rooms() {
                         </div>
                       </div>
                     </div>
-
-                    {/* ariere card*/}
                     <div
                       className="flip-card-back"
                       style={{
@@ -102,16 +103,17 @@ export default function Rooms() {
                 </div>
               </div>
             ))}
+            
           </Slider>
         </div>
       </div>
 
-      {/* Add this CSS to your stylesheet or component */}
+      {/* style*/}
       <style jsx>{`
         .flip-card {
           background-color: transparent;
           width: 100%;
-          height: 400px; /* Adjust height as needed */
+          height: 400px; 
           perspective: 1000px;
         }
 

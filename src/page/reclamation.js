@@ -1,13 +1,13 @@
-import  { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from "react";
+import { motion } from "framer-motion";
 
 const HotelReclamationForm = () => {
   const [isPulled, setIsPulled] = useState(false);
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    room: '',
-    complaint: ''
+    name: "",
+    email: "",
+    room: "",
+    complaint: "",
   });
 
   const handleDragEnd = (event, info) => {
@@ -23,129 +23,188 @@ const HotelReclamationForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert('Réclamation soumise ! Merci pour votre feedback.');
-    setFormData({ name: '', email: '', room: '', complaint: '' });
+    alert("Réclamation soumise ! Merci pour votre feedback.");
+    setFormData({ name: "", email: "", room: "", complaint: "" });
     setIsPulled(false);
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minHeight: '100vh', background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)', padding: '20px', color: 'white' }}>
-      {/* Lampe Moderne */}
-      <div style={{ position: 'relative', marginBottom: '50px' }}>
-        {/* Base de la Lampe (métallique) */}
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        minHeight: "100vh",
+        background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
+        padding: "20px",
+        color: "white",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* -------- LAMPE ULTRA-MODERNE -------- */}
+      <div style={{ position: "relative", marginBottom: "40px" }}>
+        {/* Glow mural */}
         <motion.div
+          animate={{ opacity: isPulled ? 0.6 : 0.15 }}
+          transition={{ duration: 0.6 }}
           style={{
-            width: '80px',
-            height: '20px',
-            background: 'linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%)',
-            borderRadius: '10px',
-            margin: '0 auto',
-            boxShadow: '0 5px 15px rgba(0,0,0,0.5)'
+            position: "absolute",
+            width: "280px",
+            height: "260px",
+            borderRadius: "50%",
+            background: isPulled
+              ? "radial-gradient(circle, rgba(255,225,150,0.6) 0%, rgba(255,200,120,0.15) 60%, transparent 100%)"
+              : "radial-gradient(circle, rgba(180,180,180,0.25) 0%, transparent 70%)",
+            filter: "blur(25px)",
+            top: "-40px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: -1,
           }}
-        ></motion.div>
+        />
 
-        {/* Corps de la Lampe (cylindrique moderne) */}
+        {/* Base circulaire */}
         <motion.div
           style={{
-            width: '60px',
-            height: '120px',
-            background: 'linear-gradient(135deg, #E8E8E8 0%, #B0B0B0 100%)',
-            borderRadius: '30px',
-            margin: '10px auto 0',
-            position: 'relative',
-            boxShadow: isPulled ? '0 0 30px #FFD700, 0 0 60px #FFD700' : '0 5px 15px rgba(0,0,0,0.3)',
-            border: '2px solid #D4AF37'
+            width: "110px",
+            height: "18px",
+            borderRadius: "40px",
+            background:
+              "linear-gradient(135deg, #E1C16E 0%, #CFA84A 50%, #8A6D2F 100%)",
+            margin: "0 auto",
+            boxShadow: "0 8px 25px rgba(0,0,0,0.5)",
           }}
-          animate={{ scale: isPulled ? 1.05 : 1 }}
+        />
+
+        {/* Tige métallique */}
+        <motion.div
+          style={{
+            width: "6px",
+            height: "95px",
+            margin: "0 auto",
+            background:
+              "linear-gradient(180deg, #EAD8A6 0%, #C9A64E 70%, #876C2B 100%)",
+            borderRadius: "5px",
+            boxShadow: isPulled
+              ? "0 0 18px rgba(255,215,140,0.9)"
+              : "0 4px 12px rgba(0,0,0,0.4)",
+          }}
+          animate={{ scaleY: isPulled ? 1.05 : 1 }}
+          transition={{ duration: 0.4 }}
+        />
+
+        {/* Abat-jour LED moderne */}
+        <motion.div
+          style={{
+            width: "180px",
+            height: "55px",
+            background:
+              "linear-gradient(135deg, #ffffff 0%, #f3f3f3 60%, #e5e5e5 100%)",
+            margin: "0 auto",
+            borderRadius: "14px",
+            border: "4px solid #D4AF37",
+            boxShadow: isPulled
+              ? "0 0 40px rgba(255,220,140,0.95)"
+              : "0 6px 25px rgba(0,0,0,0.35)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "12px",
+            fontWeight: "600",
+            letterSpacing: "1px",
+            color: "#555",
+            textTransform: "uppercase",
+            backdropFilter: "blur(6px)",
+          }}
+          animate={{ y: isPulled ? -6 : 0, opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
-          {/* LED/Glow Interne */}
-          <motion.div
-            style={{
-              position: 'absolute',
-              top: '20px',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '30px',
-              height: '30px',
-              background: isPulled ? 'radial-gradient(circle, #FFD700 0%, #FFA500 50%, transparent 100%)' : 'transparent',
-              borderRadius: '50%',
-              filter: 'blur(5px)'
-            }}
-            animate={{ opacity: isPulled ? 1 : 0 }}
-            transition={{ duration: 0.5 }}
-          ></motion.div>
-
-          {/* Ligne de Design (moderne) */}
-          <div style={{
-            position: 'absolute',
-            top: '50%',
-            left: '10px',
-            width: '40px',
-            height: '2px',
-            background: '#D4AF37',
-            borderRadius: '1px'
-          }}></div>
+          LUMINA TECH
         </motion.div>
 
-        {/* Cordon (tiré vers le bas) */}
+        {/* Cordon à tirer */}
         <motion.div
           drag="y"
           dragConstraints={{ top: 0, bottom: 100 }}
           onDragEnd={handleDragEnd}
           style={{
-            width: '3px',
-            height: '150px',
-            background: 'linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%)',
-            margin: '10px auto 0',
-            borderRadius: '2px',
-            cursor: 'grab',
-            boxShadow: '0 2px 5px rgba(0,0,0,0.3)'
+            width: "3px",
+            height: "140px",
+            background:
+              "linear-gradient(180deg, #CFCFCF 0%, #CEB566 80%, #B89A3C 100%)",
+            margin: "10px auto 0",
+            borderRadius: "2px",
+            cursor: "grab",
+            boxShadow: "0 2px 6px rgba(0,0,0,0.3)",
           }}
-          whileDrag={{ scaleY: 1.1, background: '#FFD700' }}
+          whileDrag={{
+            background:
+              "linear-gradient(180deg, #FFD671 0%, #FFC04A 80%, #E3A328 100%)",
+            scaleX: 1.2,
+          }}
         >
-          {/* Boucle en bas (stylisée) */}
-          <div style={{
-            width: '15px',
-            height: '15px',
-            background: 'linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%)',
-            borderRadius: '50%',
-            margin: '0 auto',
-            marginTop: '135px',
-            boxShadow: '0 2px 5px rgba(0,0,0,0.3)'
-          }}></div>
+          {/* Bouton rond */}
+          <div
+            style={{
+              width: "18px",
+              height: "18px",
+              background:
+                "linear-gradient(135deg, #F6DFA4 0%, #E7BE5A 50%, #B38A30 100%)",
+              borderRadius: "50%",
+              margin: "0 auto",
+              marginTop: "120px",
+              boxShadow: "0 3px 8px rgba(0,0,0,0.4)",
+            }}
+          />
         </motion.div>
 
-        <p style={{ textAlign: 'center', marginTop: '10px', fontSize: '14px', fontFamily: 'Arial, sans-serif' }}>
-          Tirez le cordon pour allumer la lampe et afficher le formulaire
+        <p
+          style={{
+            textAlign: "center",
+            marginTop: "10px",
+            fontSize: "14px",
+            color: "#dddddd",
+            fontFamily: "Inter, sans-serif",
+          }}
+        >
+          Tirez pour activer la lampe et afficher le formulaire
         </p>
       </div>
 
-      {/* Formulaire (monte à la place de la lampe) */}
+      {/* -------- FORMULAIRE DE RÉCLAMATION -------- */}
       <motion.form
         onSubmit={handleSubmit}
-        initial={{ y: 200, opacity: 0 }} // Commence en bas
-        animate={isPulled ? { y: -200, opacity: 1 } : { y: 200, opacity: 0 }} // Monte vers la lampe
-        transition={{ duration: 0.8, ease: 'easeOut' }}
+        initial={{ y: 200, opacity: 0 }}
+        animate={isPulled ? { y: -200, opacity: 1 } : { y: 200, opacity: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
         style={{
-          background: 'rgba(255, 255, 255, 0.1)',
-          padding: '30px',
-          borderRadius: '15px',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
-          backdropFilter: 'blur(10px)',
-          width: '100%',
-          maxWidth: '500px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '15px',
-          fontFamily: 'Arial, sans-serif',
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)'
+          background: "rgba(255, 255, 255, 0.1)",
+          padding: "30px",
+          borderRadius: "15px",
+          boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
+          backdropFilter: "blur(10px)",
+          width: "100%",
+          maxWidth: "500px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "15px",
+          fontFamily: "Arial, sans-serif",
+          position: "absolute",
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
         }}
       >
-        <h2 style={{ textAlign: 'center', marginBottom: '20px', color: '#FFD700' }}>Réclamation Client Hôtel</h2>
+        <h2
+          style={{
+            textAlign: "center",
+            marginBottom: "20px",
+            color: "#FFD700",
+          }}
+        >
+          Réclamation Client Hôtel
+        </h2>
 
         <input
           type="text"
@@ -155,12 +214,12 @@ const HotelReclamationForm = () => {
           onChange={handleInputChange}
           required
           style={{
-            padding: '10px',
-            borderRadius: '5px',
-            border: '1px solid #ccc',
-            fontSize: '16px',
-            background: 'rgba(255, 255, 255, 0.8)',
-            color: '#333'
+            padding: "10px",
+            borderRadius: "5px",
+            border: "1px solid #ccc",
+            fontSize: "16px",
+            background: "rgba(255, 255, 255, 0.8)",
+            color: "#333",
           }}
         />
 
@@ -172,12 +231,12 @@ const HotelReclamationForm = () => {
           onChange={handleInputChange}
           required
           style={{
-            padding: '10px',
-            borderRadius: '5px',
-            border: '1px solid #ccc',
-            fontSize: '16px',
-            background: 'rgba(255, 255, 255, 0.8)',
-            color: '#333'
+            padding: "10px",
+            borderRadius: "5px",
+            border: "1px solid #ccc",
+            fontSize: "16px",
+            background: "rgba(255, 255, 255, 0.8)",
+            color: "#333",
           }}
         />
 
@@ -189,12 +248,12 @@ const HotelReclamationForm = () => {
           onChange={handleInputChange}
           required
           style={{
-            padding: '10px',
-            borderRadius: '5px',
-            border: '1px solid #ccc',
-            fontSize: '16px',
-            background: 'rgba(255, 255, 255, 0.8)',
-            color: '#333'
+            padding: "10px",
+            borderRadius: "5px",
+            border: "1px solid #ccc",
+            fontSize: "16px",
+            background: "rgba(255, 255, 255, 0.8)",
+            color: "#333",
           }}
         />
 
@@ -206,13 +265,13 @@ const HotelReclamationForm = () => {
           required
           rows="5"
           style={{
-            padding: '10px',
-            borderRadius: '5px',
-            border: '1px solid #ccc',
-            fontSize: '16px',
-            background: 'rgba(255, 255, 255, 0.8)',
-            color: '#333',
-            resize: 'vertical'
+            padding: "10px",
+            borderRadius: "5px",
+            border: "1px solid #ccc",
+            fontSize: "16px",
+            background: "rgba(255, 255, 255, 0.8)",
+            color: "#333",
+            resize: "vertical",
           }}
         />
 
@@ -221,15 +280,16 @@ const HotelReclamationForm = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           style={{
-            padding: '15px',
-            background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
-            color: '#333',
-            border: 'none',
-            borderRadius: '25px',
-            fontSize: '18px',
-            fontWeight: 'bold',
-            cursor: 'pointer',
-            boxShadow: '0 5px 15px rgba(0,0,0,0.2)'
+            padding: "15px",
+            background:
+              "linear-gradient(135deg, #FFD700 0%, #FFA500 100%)",
+            color: "#333",
+            border: "none",
+            borderRadius: "25px",
+            fontSize: "18px",
+            fontWeight: "bold",
+            cursor: "pointer",
+            boxShadow: "0 5px 15px rgba(0,0,0,0.2)",
           }}
         >
           Soumettre Réclamation

@@ -1,4 +1,5 @@
 import { about } from "../data/data";
+import RotatingCarousel from "./RotatingCarousel";
 
 export default function About() {
   return (
@@ -21,9 +22,14 @@ export default function About() {
                 chambres confortables, d’un service attentionné et d’un cadre
                 agréable pensé pour votre bien-être.
               </p>
+
               <div className="row g-3 pb-4">
                 {about.map((item, key) => (
-                  <div className="col-sm-4 wow fadeIn" data-wow-delay="0.1s">
+                  <div
+                    key={key}
+                    className="col-sm-4 wow fadeIn"
+                    data-wow-delay="0.1s"
+                  >
                     <div className="border rounded p-1">
                       <div className="border rounded text-center p-4">
                         {item.icon}
@@ -36,49 +42,20 @@ export default function About() {
                   </div>
                 ))}
               </div>
+
               <a
                 className="btn btn-primary py-3 px-5 mt-2"
-                href="https://www.google.com/search?q=barcelo&oq=barcelo&gs_lcrp=EgZjaHJvbWUyCQgAEEUYORiABDINCAEQLhiDARixAxiABDIGCAIQRRhAMhYIAxAuGK8BGMcBGIAEGJgFGJkFGJ4FMhAIBBAAGIMBGLEDGIAEGIoFMg0IBRAAGIMBGLEDGIAEMhAIBhAAGIMBGLEDGIAEGIoFMhAIBxAAGIMBGLEDGIAEGIoF0gEJODMyN2owajE1qAIIsAIB8QWkdodA0sXajw&sourceid=chrome&ie=UTF-8"
+                href="https://www.google.com/search?q=barcelo"
               >
                 Découvrir plus
               </a>
             </div>
-            <div className="col-lg-6">
-              <div className="row g-3">
-                <div className="col-6 text-end">
-                  <img
-                    className="img-fluid rounded w-75 wow zoomIn"
-                    data-wow-delay="0.1s"
-                    src="/assets/img/about-2.jpg"
-                    style={{ marginTop: "25%" }}
-                  />
-                </div>
-                <div className="col-6 text-start">
-                  <img
-                    className="img-fluid rounded w-100 wow zoomIn"
-                    data-wow-delay="0.3s"
-                    src="/assets/img/about-2.jpg"
-                  />
-                </div>
-                <div className="col-6 text-end">
-                  <img
-                    className="img-fluid rounded w-50 wow zoomIn"
-                    data-wow-delay="0.5s"
-                    src="/assets/img/about-3.jpg"
-                  />
-                </div>
-                <div className="col-6 text-start">
-                  <img
-                    className="img-fluid rounded w-75 wow zoomIn"
-                    data-wow-delay="0.7s"
-                    src="/assets/img/about-4.jpg"
-                  />
-                </div>
-              </div>
-            </div>
+               <RotatingCarousel/>
           </div>
         </div>
+          
       </div>
+ 
     </>
   );
 }

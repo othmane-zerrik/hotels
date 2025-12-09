@@ -28,7 +28,7 @@ export default function Reservation() {
     localStorage.setItem("reservation", JSON.stringify(formData));
 
    
-    setAlertMsg("Votre réservation a été enregistrée avec succès !");
+    setAlertMsg("Votre réservation a été enregistrée avec succès ");
 
    
     setTimeout(() => setAlertMsg(""), 4000);
@@ -39,7 +39,7 @@ export default function Reservation() {
       email: "",
       checkin: "",
       checkout: "",
-      guests: "",
+      nbp: "",
       message: "",
     });
   };
@@ -120,7 +120,7 @@ export default function Reservation() {
               <label className="form-label">Nombre de personnes</label>
               <select
                 name="guests"
-                value={formData.guests}
+                value={formData.nbp}
                 className="form-select"
                 onChange={handleChange}
                 required
@@ -150,7 +150,7 @@ export default function Reservation() {
             </button>
     <Link
   to="/Paiment"
-  className="btn btn-success ms-3" // bouton vert + margin-left
+  className="btn btn-success ms-3" 
 >
   paiyment
 </Link>
