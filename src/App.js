@@ -10,6 +10,7 @@ import { Home, AboutUs, Contact, Room, Services } from "./page/index";
 import Reservation from "./page/reservation";
 import Reclamation from "./page/reclamation";
 import CreditCard from "./page/paiment";
+import Admin from './components/admin';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/rooms" element={<Room />} />

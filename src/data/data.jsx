@@ -16,12 +16,7 @@ export const navList = [
     path: "/services",
     text: "Services",
   },
-  {
-    
-     id: 5,
-    path: "/reclamation",
-    text: "Reclamation",
-  },
+
  
    
  
